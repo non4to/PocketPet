@@ -24,7 +24,7 @@ The project is built around the following components:
 | Component | Purpose |
 |---|---|
 | Seeed Studio XIAO ESP32-C3 | Main microcontroller |
-| ST7789 TFT Display (1.5") | Graphical interface |
+| ST7735S TFT Display (1.44") | Graphical interface |
 | Tactile Buttons | User input |
 | BME280 | Environmental sensing |
 | Battery | Portable power supply |
