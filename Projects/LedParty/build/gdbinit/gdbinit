@@ -1,0 +1,2 @@
+source /home/non4to/workspace/LedParty/build/gdbinit/symbols
+source /home/non4to/workspace/LedParty/build/gdbinit/connect

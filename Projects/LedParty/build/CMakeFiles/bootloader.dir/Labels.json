@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/home/non4to/workspace/LedParty/build/CMakeFiles/bootloader"
+		},
+		{
+			"file" : "/home/non4to/workspace/LedParty/build/CMakeFiles/bootloader.rule"
+		},
+		{
+			"file" : "/home/non4to/workspace/LedParty/build/CMakeFiles/bootloader-complete.rule"
+		},
+		{
+			"file" : "/home/non4to/workspace/LedParty/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule"
+		},
+		{
+			"file" : "/home/non4to/workspace/LedParty/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule"
+		},
+		{
+			"file" : "/home/non4to/workspace/LedParty/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule"
+		},
+		{
+			"file" : "/home/non4to/workspace/LedParty/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule"
+		},
+		{
+			"file" : "/home/non4to/workspace/LedParty/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule"
+		},
+		{
+			"file" : "/home/non4to/workspace/LedParty/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule"
+		},
+		{
+			"file" : "/home/non4to/workspace/LedParty/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"bootloader"
+		],
+		"name" : "bootloader"
+	}
+}

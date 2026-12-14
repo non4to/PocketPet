@@ -1,0 +1,4 @@
+CompileFlags:
+  CompilationDatabase: /home/non4to/workspace/LedParty/build
+  Remove: [-m*, -f*]
+  BuiltinHeaders: QueryDriver

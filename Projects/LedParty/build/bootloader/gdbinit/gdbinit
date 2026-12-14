@@ -1,0 +1,2 @@
+source /home/non4to/workspace/LedParty/build/bootloader/gdbinit/symbols
+source /home/non4to/workspace/LedParty/build/bootloader/gdbinit/connect
