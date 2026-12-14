@@ -298,4 +298,10 @@ The veredict? It's a mess! But it works and it's my initial mess. I got a lot us
 
 An interrupt does not automatically change the behavior of the application. It only provides a mechanism to respond to an event. The application still needs to decide what to do with that event. In our case, the ISR registers the button press, while the main task validates it, updates the current pattern, and stops the previous pattern.
 
-<center><video src="Journal/Posts/#002/led-party.mp4" controls width="640"></video></center>
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=m2w2THHmeB8">
+    <img src="https://img.youtube.com/vi/m2w2THHmeB8/hqdefault.jpg" alt="Led Party - ESP32-C3" width="480" />
+  </a>
+  <br />
+  <em>Demo: Led Party - ESP32-C3 (click to watch! :D)</em>
+</p>

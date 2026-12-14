@@ -1,14 +1,14 @@
 # PocketPet — Embedded Virtual Pet
 
-**A standalone virtual pet device developed from the ground up using C and the ESP32-C3.**
+**A virtual pet device developed from the ground up using C and the ESP32-C3.**
 
-PocketPet is a personal embedded systems project focused on building a complete interactive device that responds to user input and its physical environment.
+PocketPet is a personal embedded systems project focused on building an interactive virtual pet that responds to user input and its physical environment.
 
-The goal is to develop a virtual creature with autonomous behaviors, needs, persistent state, and environmental awareness, all running on a standalone microcontroller-based device!
+The goal is to develop a virtual creature with autonomous behaviors, needs, persistent state, and environmental awareness, all running on a ESP32-C3!
 
 ## Project Vision
 
-The final device will feature:
+The end goal will feature:
 
 - **Interactive Virtual Pet:** A creature with needs, behavioral states, and autonomous activities.
 - **Graphical Interface:** A custom graphics implementation running on an ST7789 TFT display.
