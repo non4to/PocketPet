@@ -11,7 +11,7 @@ The goal is to develop a virtual creature with autonomous behaviors, needs, pers
 The end goal will feature:
 
 - **Interactive Virtual Pet:** A creature with needs, behavioral states, and autonomous activities.
-- **Graphical Interface:** A custom graphics implementation running on an ST7789 TFT display.
+- **Graphical Interface:** A custom graphics implementation running on an ST7735S TFT display.
 - **Physical Interaction:** A button interface for interacting with the virtual creature.
 - **Environmental Awareness:** A BME280 sensor providing temperature, humidity, and atmospheric pressure measurements.
 - **Persistent State:** Non-volatile storage to preserve the creature's state across power cycles.

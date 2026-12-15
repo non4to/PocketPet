@@ -1,4 +1,4 @@
-# 002 Display
+# 003 Display
 [2026-11-30]
 
 The main goal in this part is to put something animated in the display. For this task I bought the [] but I also have a [] available. It'll be nice to see if the code works on different displays. It'll be interesting! I hope to get a grasp on how SPI communication works and also make the ST7789 display show something. 
@@ -7,7 +7,15 @@ The main goal in this part is to put something animated in the display. For this
 
 So, the display uses the SPI communication. The place where I bought (AliExpress) wasn't that clear with which driver the display used. But after research I found [this](https://www.lcdwiki.com/1.44inch_SPI_Module_ST7735S_SKU:MSP1443) and I'll be using it as reference here. So, it is a ST7735S display and we're using ESP32-C3. Oh yes, of course. And the display:
 
-[picture]
+<div style="flex: 1; text-align: center;">
+    <a href="display-pic.jpg" target="_blank"> 
+        <img src="display-pic.jpg" 
+                alt="new-display" 
+                style="width:30%; max-width: 300px; height: auto; border-radius: 8px; cursor: zoom-in;">
+    </a> 
+</div>
+
+<!-- ![1.44inch_SPI_Module_ST7735S_SKU:MSP1443](display-pic.jpg) -->
 
 So we can see the following pins:
 - LED: Controls the back light. It's possible to dimmer it, we'll talk about it later.
@@ -49,7 +57,13 @@ We can finally dirty our hands with some electronics. First we assign a ESP32 pi
 
 First, we created a new project for our display using the good old hello_world as template. We then build it, flash it and confirm that things are working as it should. Then, we connect the display. With this, we expect to see a white screen. Since the LED pin is directely connected to 3V3 pin of the ESP32.
 
-[picture]
+<div style="flex: 1; text-align: center;">
+    <a href="display-first-steps.jpeg" target="_blank"> 
+        <img src="display-first-steps.jpeg" 
+                alt="new-display" 
+                style="width:30%; max-width: 300px; height: auto; border-radius: 8px; cursor: zoom-in;">
+    </a> 
+</div>
 
 Success! Now we can start thinking on what we need to do based on the SPI section:
 

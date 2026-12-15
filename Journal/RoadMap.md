@@ -36,7 +36,7 @@ The virtual creature should have autonomous behaviors, evolving needs, persisten
 | 0.1 | Done! |Install and configure ESP-IDF | Toolchain |
 | 0.2 | Done! | Create a project and compile an empty firmware | Build system / CMake |
 | 0.3 | Done! | Understand the XIAO ESP32-C3 pinout | GPIO |
-| 0.4 | Delayed | Identify ST7789 connections | Hardware interfaces |
+| 0.4 | Delayed | Identify ST7735S connections | Hardware interfaces |
     - Display not available yet!
 | 0.5 | Done! | Create a Git repository | Version control |
 | 0.6 | Done! | Document the initial architecture | Software design |
@@ -53,8 +53,8 @@ The virtual creature should have autonomous behaviors, evolving needs, persisten
 | 1.2 | Done! | Understand pull-up and pull-down resistors | Digital electronics |
 | 1.3 | Done! | Implement button debouncing | Signal handling |
 | 1.4 | Done! | Detect button press and release events | Input events |
-| 1.5 | Done! | Implement a button matrix, if necessary | Multiplexing |
-| 1.6 | Done! | Create an input event system | Software architecture |
+| Extra | Done! | Used multiple buttons to change LED patterns | Input events |
+| Extra | Done! | Implemented interruption to handle button presses and change patterns while they were executed | Input events |
 
 **Completion Criteria:** Physical buttons generate reliable events without false readings.
 
@@ -65,7 +65,7 @@ The virtual creature should have autonomous behaviors, evolving needs, persisten
 | ID | Task | Learning Objectives |
 |---|---|---|
 | 2.1 | Study SPI communication | Communication protocols |
-| 2.2 | Initialize the ST7789 display | Device drivers |
+| 2.2 | Initialize the ST7735S display | Device drivers |
 | 2.3 | Draw individual pixels | RGB565 |
 | 2.4 | Draw geometric shapes | Rasterization |
 | 2.5 | Implement basic graphics primitives | Abstraction |
@@ -165,7 +165,7 @@ A successful compilation does not automatically mean a task is complete. Underst
 
 ## First Assignment — Hardware Investigation
 
-Before writing firmware, investigate the ST7789 display module.
+Before writing firmware, investigate the ST7735S display module.
 
 Find its datasheet or technical documentation and answer the following questions:
 

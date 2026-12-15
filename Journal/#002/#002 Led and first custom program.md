@@ -152,8 +152,6 @@ Notice that the thing that repeats inside each pattern are the functions they us
 
 First, I was using vTaskDelay() ([click for reference](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/system/freertos_idf.html#_CPPv410vTaskDelayK10TickType_t)) to create the delay between LEDs. The combination of pdMS_TO_TICKS() with vTaskDelay() allowed me to create something that would make the system wait X amount of milliseconds to led the LED ON before changing the state. There was a problem with the button though: The way things were programmed, the button would only be verified after a pattern ended, never during it. Before I talk about this problem exactly, let me show how the button was programmed.
 
-[Preciso de um link pra explicar como encontrei essa funcao vTaskDelay() e porque usaria ela e não outra.]
-
 This is goes inside the setup function I mentioned before. Here I decided to use a pull-up button. So when the button is NOT pressed, the GPIO is HIGH. When it is pressed, the GPIO is LOW. Another important configuration is the use of `HIGH-LOW' transition interruption. That is, I wanted to detect when the button was pressed, in other words, when the signal in the GPIO went from HIGH to LOW.
 
 ```
@@ -169,11 +167,7 @@ Ok. So I was talking about how it was bad that I was checking the button only in
 
 An interrupt is a mechanism that signals the CPU when an event requires attention. Instead of continuously checking whether something happened, the CPU can execute its normal program and respond when an interrupt occurs. When an interrupt is handled, the CPU temporarily suspends the current execution, saves the context needed to resume it, and executes a specific function called an Interrupt Service Routine (ISR). After the ISR finishes, normal execution resumes.
 
-This is exactly what we needed for the button: we could register a button press even while a LED pattern was being executed.
-
-I admit. It has been too long that I studied this and doing it with an LLM didn't make me feel 100% comfortable. But it worked after some checking and documentation reading. I still want to make this better, and I bet I'll have to anyway in the future of this project. But! Alas. Let's continue!
-
-To use the interruption an handler on the GPIO needs to be assigned:
+This is exactly what we needed for the button: we could register a button press even while a LED pattern was being executed. To use the interruption an handler on the GPIO needs to be assigned:
 
 ```
 gpio_install_isr_service(0);
@@ -189,10 +183,9 @@ static void IRAM_ATTR button_isr_handler(void *arg) // IRAM_ATTR: where the inte
     b.buttonInterruptTime = esp_timer_get_time();
 }
 ```
+_Review from the future: I came back to this later because a lot of this code was alien to me. So I did some research, re-read documentation and looked for other sources. [here](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/peripherals/gpio.html) in the 'gpio_isr_handler_add' part, its said that I wouldn't need to declare IRAM_ATTR anymore unless I used other options to declare the ISR service (RAM flags), which I didn't. So I didn't need it, but having it doesn't break it._
 
-What's the interruption doing here? It's activating a flag in our button-struct. That 1 means we got an event! The button was pressed! And we also grab the time it happened, we're going to use it! 
-
-[mais uma vez, preciso de links da documentção dessas funções. precisa mais explicação do que tá acontecendo. além do porque usar IRAM_ATTR. se eu tirar funciona? como eu explico que eu sei que tem que ser usado dessa forma? só porque uma LLM disse não serve. eu quero fontes. um livro, documentação ou post de especialista]
+What's the interruption doing here? It's activating a flag in our button-struct. That 1 means we got an event! The button was pressed! And we also grab the time it happened, we're going to use it!    
 
 After this, we got this behavior: Now we know if the button is pressed at any moment of the program execution. But that doesn't mean that the current pattern is going to be automatically canceled, we still need to change the state. The interruption here was used to detect the button anytime.
 
@@ -201,7 +194,7 @@ Actually, talking about the button, we need to talk about the debounce. It was t
 ```
 typedef struct Button {
     int pin;     // pin associated to the button
-    int event;   // if an event happened and was not dealt with
+    volatile int event;   // if an event happened and was not dealt with
     float debounceDelay;   // minimum delay to validade the event
     volatile int64_t buttonInterruptTime; // time of the last interruption
 } Button;
@@ -213,6 +206,8 @@ Button b = {
     .buttonInterruptTime = 0
 };
 ```
+_Review from the future: During my studies I found [this book](https://engs28book.thayer.dartmouth.edu/engs28-embedded-systems). Reading [this part](https://engs28book.thayer.dartmouth.edu/subsec-timers-ref-isr) made me discover that I should declare variables that are shared between ISR and main as volatile. That is why the key word is here but you might not see it in the code. (I already freed the space on the breadboard for the next step of the project) Nevertheless, this is enough just because I'm not doing anything complex with interruptions. From what I read, I need to think on using lines and put more thought on how to use ISRs. For what I'm doing NOW this is enough, but I expect to study IST again in a more deeper way in later steps of the project._
+
 And then, the implementation of the debounce:
 
 ```
